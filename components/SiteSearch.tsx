@@ -27,7 +27,7 @@ const SEARCH_INDEX: SearchItem[] = [
   { title: 'Reflexology', description: 'Relaxing foot reflexology', href: '/services/reflexology', group: 'Services', keywords: ['reflexology', 'feet', 'foot', 'relax', 'stress'] },
   { title: 'Community Tuesday Clinic', description: 'Tuesday sessions at a lower price for the local community', href: '/services/community-tuesday-clinic', group: 'Services', keywords: ['community', 'tuesday', 'cheaper', 'affordable', 'lower price', 'low cost'] },
   { title: 'Recovery Suite', description: 'Private infrared sauna and Normatec compression in Archway', href: '/recovery-suite', group: 'Services', keywords: ['recovery', 'suite', 'sauna', 'normatec', 'compression'] },
-  { title: 'Infrared Hybrid Sauna', description: 'Private infrared and traditional sauna sessions from £19', href: '/recovery-suite/infrared-sauna', group: 'Services', keywords: ['sauna', 'infrared', 'heat', 'steam', 'hot', 'couples', 'private'] },
+  { title: 'Infrared Hybrid Sauna', description: 'Private 60-minute infrared and traditional sauna sessions for £19', href: '/recovery-suite/infrared-sauna', group: 'Services', keywords: ['sauna', 'infrared', 'heat', 'steam', 'hot', 'couples', 'private'] },
   { title: 'Normatec Compression', description: 'Normatec compression boots with a sports massage', href: '/recovery-suite/compression-therapy', group: 'Services', keywords: ['normatec', 'compression', 'boots', 'legs', 'recovery', 'hyperice'] },
   { title: 'Recovery Packages & Memberships', description: 'Massage with sauna or Normatec, plus Restore+ memberships', href: '/recovery-suite/recovery-packages', group: 'Services', keywords: ['package', 'membership', 'restore+', 'monthly', 'sauna', 'normatec', 'combo'] },
   // Pages

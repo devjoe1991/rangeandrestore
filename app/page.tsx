@@ -4,11 +4,10 @@ import Image, { getImageProps } from 'next/image'
 import { BookingButton } from '@/components/BookingButton'
 import { HeroVideo } from '@/components/HeroVideo'
 import { GoogleReviews } from '@/components/GoogleReviews'
+import { ReviewsStrip } from '@/components/ReviewsStrip'
 import { FacebookFeed } from '@/components/FacebookFeed'
 import { AwardStrip } from '@/components/AwardStrip'
 import { CardCarousel } from '@/components/CardCarousel'
-import { SaunaRoomCard } from '@/components/SaunaRoomStrip'
-import { SAUNA_PHOTOS } from '@/components/SaunaPhotos'
 import { CommunityTuesdayCard } from '@/components/CommunityTuesdayCard'
 import { GivingBackCard } from '@/components/GivingBackStrip'
 import { NhsDiscountCard } from '@/components/NhsDiscountStrip'
@@ -41,14 +40,14 @@ const { props: { srcSet: heroPosterMobile, ...heroPosterProps } } = getImageProp
 
 const services = [
   {
-    title: 'MSK Scan + Clinical Massage',
-    price: '£165 total',
-    problem: 'Pain that keeps coming back, and still no clear diagnosis?',
-    solution: 'Diagnostic MSK ultrasound with Reliable Scan, then a 60-minute clinical massage guided by the findings. Scan, written report and treatment under one roof.',
-    href: '/services/msk-ultrasound-clinical-massage',
-    bookingHref: BOOKING_URLS.mskUltrasoundMassage,
-    image: '/clinical-massage-treatment-room-range-and-restore-archway-north-london.jpg',
-    imageAlt: 'Treatment room at Range and Restore, Archway, where MSK ultrasound scans and clinical massage take place, 130 Junction Road, North London',
+    title: 'Sports & Deep Tissue Massage',
+    price: 'From £50',
+    problem: 'Training pain or a sports injury that won\'t clear up?',
+    solution: 'Targeted deep tissue therapy releases tension, restores movement and gets you back to full training faster.',
+    href: '/services/sports-deep-tissue-massage',
+    bookingHref: BOOKING_URLS.sportsDeepTissue,
+    image: '/sports-deep-tissue-massage-back-shoulder-treatment-range-and-restore-archway-north-london.jpg',
+    imageAlt: 'Therapist working deep tissue techniques through the back and shoulder during a sports massage at Range and Restore, Archway, North London',
   },
   {
     title: 'Back & Neck Pain MOT',
@@ -69,16 +68,6 @@ const services = [
     bookingHref: BOOKING_URLS.advancedClinical,
     image: '/advanced-clinical-massage-assessment-treatment-room-range-and-restore-archway-north-london.jpg',
     imageAlt: 'Carlos Bonvicine leading an assessment-led clinical massage session with the team in the treatment room at Range and Restore, Archway, North London',
-  },
-  {
-    title: 'Sports & Deep Tissue Massage',
-    price: 'From £50',
-    problem: 'Training pain or a sports injury that won\'t clear up?',
-    solution: 'Targeted deep tissue therapy releases tension, restores movement and gets you back to full training faster.',
-    href: '/services/sports-deep-tissue-massage',
-    bookingHref: BOOKING_URLS.sportsDeepTissue,
-    image: '/sports-deep-tissue-massage-back-shoulder-treatment-range-and-restore-archway-north-london.jpg',
-    imageAlt: 'Therapist working deep tissue techniques through the back and shoulder during a sports massage at Range and Restore, Archway, North London',
   },
   {
     /* Matches the wording on /services, and keeps the card title to one line. */
@@ -122,14 +111,14 @@ const services = [
     imageAlt: 'Therapist delivering a calm, pressure-adjusted relaxation and restorative massage at Range and Restore, Archway, North London',
   },
   {
-    title: 'Infrared Hybrid Sauna',
-    price: 'From £19',
-    problem: 'Sore, stressed and not sleeping well?',
-    solution: 'Two-person Vidalux hybrid cabin with traditional and full-spectrum infrared heat. Private 60-minute sessions for £19, plus Restore+ monthly memberships.',
-    href: '/recovery-suite/infrared-sauna',
-    bookingHref: BOOKING_URLS.recoverySuite,
-    image: SAUNA_PHOTOS.front.src,
-    imageAlt: SAUNA_PHOTOS.front.alt,
+    title: 'MSK Scan + Clinical Massage',
+    price: '£165 total',
+    problem: 'Pain that keeps coming back, and still no clear diagnosis?',
+    solution: 'Diagnostic MSK ultrasound with Reliable Scan, then a 60-minute clinical massage guided by the findings. Scan, written report and treatment under one roof.',
+    href: '/services/msk-ultrasound-clinical-massage',
+    bookingHref: BOOKING_URLS.mskUltrasoundMassage,
+    image: '/clinical-massage-treatment-room-range-and-restore-archway-north-london.jpg',
+    imageAlt: 'Treatment room at Range and Restore, Archway, where MSK ultrasound scans and clinical massage take place, 130 Junction Road, North London',
   },
   {
     title: 'Normatec Compression Therapy',
@@ -140,6 +129,44 @@ const services = [
     bookingHref: BOOKING_URLS.packageCompressionMassage,
     image: '/recovery-suite/normatec-compression-therapy-archway.jpg',
     imageAlt: 'Hyperice Normatec 3 Full Body compression boots and attachments laid out on a treatment table at Range and Restore, Archway, North London',
+  },
+]
+
+const concerns = [
+  {
+    title: 'Back, neck & shoulder pain',
+    treatment: 'Back & Neck Pain MOT',
+    href: ROUTES.services.backNeckPainMot,
+    image: '/back-neck-pain-mot-neck-massage-treatment-range-and-restore-archway-north-london.jpg',
+    imageAlt: 'Focused neck and shoulder treatment during a Back and Neck Pain MOT at Range and Restore',
+  },
+  {
+    title: 'Sports injuries',
+    treatment: 'Sports & Deep Tissue Massage',
+    href: ROUTES.services.sportsDeepTissueMassage,
+    image: '/sports-deep-tissue-massage-back-shoulder-treatment-range-and-restore-archway-north-london.jpg',
+    imageAlt: 'Sports massage treatment for injury recovery at Range and Restore in Archway',
+  },
+  {
+    title: 'Muscle tightness',
+    treatment: 'Sports & Deep Tissue Massage',
+    href: ROUTES.services.sportsDeepTissueMassage,
+    image: '/sports-deep-tissue-massage-back-shoulder-treatment-range-and-restore-archway-north-london.jpg',
+    imageAlt: 'Deep tissue massage treatment for muscle tightness at Range and Restore in Archway',
+  },
+  {
+    title: 'Persistent pain',
+    treatment: 'Advanced Clinical Massage',
+    href: ROUTES.services.advancedClinicalMassage,
+    image: '/advanced-clinical-massage-assessment-treatment-room-range-and-restore-archway-north-london.jpg',
+    imageAlt: 'Assessment-led clinical massage for persistent pain at Range and Restore',
+  },
+  {
+    title: 'Recovery & wellbeing',
+    treatment: 'Relaxation & Restorative Massage',
+    href: ROUTES.services.relaxationRestorativeMassage,
+    image: '/relaxation-restorative-massage-treatment-range-and-restore-archway-north-london.jpg',
+    imageAlt: 'Relaxation and restorative massage for recovery and wellbeing at Range and Restore',
   },
 ]
 
@@ -255,7 +282,7 @@ export default function HomePage() {
               Sports Massage <span className="text-brand-teal">&amp;</span> Soft Tissue Remedial Therapy in Archway
             </h1>
             <p className="text-muted text-sm sm:text-base mt-1 leading-relaxed">
-              A team of <span className="font-bold text-ink">BTEC Level 5</span> qualified therapists, led by founder Carlos Bonvicine.
+              Expert, assessment-led treatment for pain relief, injury recovery and improved mobility. Delivered by a team of BTEC Level 5 qualified therapists, with treatment tailored to your individual needs.
             </p>
           </div>
 
@@ -271,6 +298,51 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <ReviewsStrip />
+
+      {/* ── 1.7 CONCERN SELECTOR ─────────────────────────────── */}
+      <section className="section bg-page-sage" aria-labelledby="concerns-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-7 sm:mb-9">
+            <span className="eyebrow block mb-2">Find the right treatment</span>
+            <h2 id="concerns-heading" className="text-2xl sm:text-3xl font-extrabold text-page tracking-tight">
+              What can we help you with?
+            </h2>
+            <p className="text-page-muted text-sm sm:text-base font-medium max-w-2xl mx-auto mt-3">
+              Choose what is bothering you to see the treatment we recommend.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+            {concerns.map((concern) => (
+              <Link
+                key={concern.title}
+                href={concern.href}
+                aria-label={`${concern.title}: view ${concern.treatment}`}
+                className="group card-lift relative isolate overflow-hidden rounded-card bg-brand-green min-h-[210px] sm:min-h-[270px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-teal last:col-span-2 last:lg:col-span-1"
+              >
+                <Image
+                  src={concern.image}
+                  alt={concern.imageAlt}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 1023px) 50vw, 20vw"
+                />
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-brand-green via-brand-green/35 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white">
+                  <span className="block text-base sm:text-lg font-black leading-tight text-balance">{concern.title}</span>
+                  <span className="mt-2 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-accent">
+                    {concern.treatment} <span aria-hidden="true">&rarr;</span>
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <GoogleReviews />
 
       {/* ── 2. SERVICES ──────────────────────────────────────── */}
       <section className="section section-flush-t bg-sand-deep" aria-labelledby="treatments-heading">
@@ -295,18 +367,14 @@ export default function HomePage() {
       </section>
 
       {/* ── 2.05 FEATURE CAROUSEL ────────────────────────────── */}
-      {/* The sauna tour, Community Tuesday, the charities and the NHS discount
-          were four stacked panels and roughly three screens of scrolling. One
-          swipeable row keeps all four above the fold on a phone. */}
       <section className="bg-page pb-[clamp(3.5rem,6vw,5.5rem)] pt-[clamp(3.5rem,6vw,5.5rem)]" aria-labelledby="feature-carousel-heading">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <h2 id="feature-carousel-heading" className="sr-only">
-            The Recovery Suite, Community Tuesday Clinic, the charities we support and our NHS and emergency services discount
+            Community Tuesday Clinic, the charities we support and our NHS and emergency services discount
           </h2>
           <CardCarousel
-            label="Recovery Suite, Community Tuesday, our charities and the NHS discount"
+            label="Community Tuesday, our charities and the NHS discount"
             slides={[
-              { key: 'sauna', label: 'the private sauna room', node: <SaunaRoomCard /> },
               { key: 'community-tuesday', label: 'the Community Tuesday Clinic', node: <CommunityTuesdayCard /> },
               { key: 'giving-back', label: 'the charities we support', node: <GivingBackCard /> },
               { key: 'nhs', label: 'the NHS and emergency services discount', node: <NhsDiscountCard /> },
@@ -314,15 +382,6 @@ export default function HomePage() {
           />
         </div>
       </section>
-
-      {/* ── 2.2 RECOVERY SUITE BANNER ───────────────────────── */}
-      <div className="bg-accent py-3 px-4">
-        <div className="mx-auto max-w-7xl flex items-center justify-center gap-3 text-center">
-          <span className="text-ink text-sm font-bold leading-snug">
-            <span className="font-black">Recovery Suite:</span>{' '}private Infrared Hybrid Sauna (60 minutes, £19), plus Restore+ sauna &amp; treatment memberships.
-          </span>
-        </div>
-      </div>
 
       {/* ── 2.25 RECOVERY SUITE ─────────────────────────────── */}
       <section className="section bg-brand-green" aria-labelledby="recovery-suite-heading">
@@ -332,41 +391,49 @@ export default function HomePage() {
               The Recovery Suite at Range and Restore
             </h2>
             <p className="text-teal-tint/80 text-sm sm:text-base font-medium max-w-2xl mx-auto">
-              A private hybrid infrared and traditional sauna room at the clinic, £19 for a 60-minute session for one or two people, with its own private shower. Normatec full body compression is part of our £110 Sports Massage + Normatec package.
+              Add focused recovery to your treatment plan with a private sauna session or full-body compression therapy.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl mx-auto mb-7">
             {[
               {
                 title: 'Infrared Hybrid Sauna',
-                desc: 'Two person Vidalux hybrid cabin. Traditional and full spectrum infrared heat. Private 60-minute sessions for £19.',
+                desc: 'Private 60-minute session for one or two people, with traditional and full-spectrum infrared heat and your own shower. £19.',
                 href: '/recovery-suite/infrared-sauna',
+                bookingHref: BOOKING_URLS.recoverySuite,
+                bookingLabel: 'Book the sauna',
               },
               {
-                title: 'Compression Therapy',
-                desc: 'Hyperice Normatec 3 Full Body compression for legs, hips and arms, with a 60-minute sports massage. £110.',
+                title: 'Normatec Compression Therapy',
+                desc: 'Full-body compression for legs, hips and arms, included with a 60-minute sports massage in the £110 package.',
                 href: '/recovery-suite/compression-therapy',
-              },
-              {
-                title: 'Recovery Sessions & Memberships',
-                desc: 'Private 60-minute sauna sessions for £19, sports massage recovery packages from £85, plus Restore+ monthly memberships.',
-                href: '/recovery-suite/recovery-packages',
+                bookingHref: BOOKING_URLS.packageCompressionMassage,
+                bookingLabel: 'Book the package',
               },
             ].map((card) => (
-              <Link
+              <article
                 key={card.href}
-                href={card.href}
-                className="group relative rounded-card p-5 bg-white/5 backdrop-blur-sm border border-brand-teal/30 hover:bg-white/10 hover:border-brand-teal transition-all card-lift flex flex-col"
+                className="rounded-card p-6 bg-white/5 backdrop-blur-sm border border-brand-teal/30 card-lift flex flex-col"
               >
-                <h3 className="font-black text-white text-base leading-tight tracking-tight mb-2 group-hover:text-accent transition-colors">
+                <h3 className="font-black text-white text-lg leading-tight tracking-tight mb-2">
                   {card.title}
                 </h3>
-                <p className="text-teal-tint/70 text-xs leading-relaxed flex-1 mb-4">{card.desc}</p>
-                <span className="text-accent text-xs font-black uppercase tracking-wide inline-flex items-center gap-2">
-                  Learn more <span aria-hidden="true">→</span>
-                </span>
-              </Link>
+                <p className="text-teal-tint/80 text-sm leading-relaxed flex-1 mb-5">{card.desc}</p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={card.bookingHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn bg-accent text-ink hover:bg-white text-sm"
+                  >
+                    {card.bookingLabel}
+                  </a>
+                  <Link href={card.href} className="text-accent text-sm font-black inline-flex items-center min-h-[44px]">
+                    Details <span aria-hidden="true" className="ml-1">→</span>
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
 
@@ -448,9 +515,6 @@ export default function HomePage() {
 
       {/* ── 3.2 CORPORATE WELLBEING ──────────────────────────── */}
       <CorporateWellbeingStrip />
-
-      {/* ── 5. GOOGLE REVIEWS ────────────────────────────────── */}
-      <GoogleReviews />
 
       {/* ── 3.5 WHY CHOOSE RANGE AND RESTORE ───────────────────── */}
       <section className="section section-flush-t bg-page-sage">

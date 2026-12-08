@@ -28,7 +28,7 @@ const contactSchema = {
   },
   contactPoint: {
     '@type': 'ContactPoint',
-    telephone: '+447852208095',
+    telephone: '+442071640499',
     contactType: 'reservations',
     availableLanguage: 'English',
   },
@@ -86,7 +86,7 @@ export default function ContactPage() {
                 href={`tel:${BUSINESS.phoneTel}`}
                 className="btn btn-primary w-full text-base"
               >
-                Call now to book
+                Call {BUSINESS.phone}
               </a>
               <a
                 href={WHATSAPP_URL}
@@ -107,6 +107,13 @@ export default function ContactPage() {
             {/* Details */}
             <div className="mt-10 space-y-6">
               <div>
+                <h3 className="font-semibold text-page mb-1">Phone</h3>
+                <a href={`tel:${BUSINESS.phoneTel}`} className="text-brand-teal hover:text-page font-medium min-h-[44px] inline-flex items-center">
+                  {BUSINESS.phone}
+                </a>
+              </div>
+
+              <div>
                 <h3 className="font-semibold text-page mb-1">Address</h3>
                 <address className="not-italic text-page-muted">
                   {BUSINESS.address}
@@ -122,7 +129,7 @@ export default function ContactPage() {
               <div>
                 <h3 className="font-semibold text-page mb-1">WhatsApp</h3>
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-brand-teal hover:text-page font-medium min-h-[44px] inline-flex items-center">
-                  Message us on WhatsApp
+                  Message {BUSINESS.whatsapp} on WhatsApp
                 </a>
               </div>
 

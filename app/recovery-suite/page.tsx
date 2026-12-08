@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     q: 'How do I book a sauna and a massage together?',
-    a: 'Book your massage, then a sauna session straight after it. If you\'d like help lining the two up, call or message us and we\'ll arrange it. After any massage you can also ask on the day for a 45-minute sauna for £10 (usually £19). The Sports Massage + Normatec package (£110) is booked online as one appointment.',
+    a: 'Book your massage, then a sauna session straight after it. If you\'d like help lining the two up, call or message us and we\'ll arrange it. After any massage you can also ask on the day for a 60-minute sauna for £10 (usually £19). The Sports Massage + Normatec package (£110) is booked online as one appointment.',
   },
   {
     q: 'What should I bring with me?',
@@ -116,7 +116,7 @@ export default function RecoverySuitePage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           <RecoverySuiteCard
             title="Infrared Hybrid Sauna"
-            summary="Hybrid two person Vidalux sauna with traditional and full spectrum infrared heat. Private sessions for one or two people, with time to switch off. From £19 a session."
+            summary="Hybrid two person Vidalux sauna with traditional and full spectrum infrared heat. Private 60-minute sessions for one or two people, with time to switch off. £19 a session."
             href={ROUTES.recoverySuite.infraredSauna}
             image={SAUNA_PHOTOS.front.src}
             imageAlt={SAUNA_PHOTOS.front.alt}
@@ -150,7 +150,7 @@ export default function RecoverySuitePage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {[
               { step: '01', title: 'Standalone recovery', desc: 'A private Infrared & Traditional Hybrid Sauna session (60 minutes, £19), for one or two people. Quick to fit in around training or a busy week, no massage needed.' },
-              { step: '02', title: 'Recovery with massage', desc: 'Sports massage followed by the sauna (from £85), or by Normatec compression (£110). Or ask on the day for a 45-minute sauna for £10 after any massage.' },
+              { step: '02', title: 'Recovery with massage', desc: 'Sports massage followed by the sauna (from £85), or by Normatec compression (£110). Or ask on the day for a 60-minute sauna for £10 after any massage.' },
               { step: '03', title: 'Become a member', desc: 'Restore+ sauna and Signature Treatment memberships, from £49 a month. Set up personally — call or email to join.' },
             ].map((item) => (
               <div key={item.step} className="bg-page-sage rounded-2xl p-6">

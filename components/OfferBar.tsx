@@ -1,14 +1,13 @@
-import Link from 'next/link'
-import { ROUTES } from '@/lib/routes'
+import { BOOKING_URLS } from '@/lib/constants'
 
 /**
- * Sitewide announcement bar for the 2026 Early Black Friday offer, rendered above
- * the sticky header on every page.
+ * Sitewide announcement bar for the Christmas 2026 gift card promotion,
+ * rendered above the sticky header on every page.
  *
  * The whole bar is the link, so the click target is the full width rather than
- * just the pill — the pill is a visual affordance inside it. It points to the
- * internal offer page, where the full eligibility and redemption details sit
- * alongside a direct booking button.
+ * just the pill — the pill is a visual affordance inside it. It goes straight
+ * to the gift card checkout in Jane (new tab), so buying a card is one click
+ * from any page; the /gift-cards page keeps the full terms.
  *
  * The copy is written twice, short for phones and full for sm and up, so the
  * bar stays two or three tight lines at 390px instead of wrapping into a wall
@@ -20,9 +19,11 @@ import { ROUTES } from '@/lib/routes'
  */
 export function OfferBar() {
   return (
-    <Link
-      href={ROUTES.offers.blackFridayEarlyAccess}
-      aria-label="Early Black Friday access: get a free 45-minute private infrared sauna session with every qualifying 60 or 90-minute massage booked from 9 to 30 November 2026. View offer details"
+    <a
+      href={BOOKING_URLS.giftCards}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Give the gift of health, recovery and wellbeing this Christmas. Buy a Range and Restore gift card for any amount, for any treatment including the sauna. Opens our booking system in a new tab"
       className="offer-bar group block"
     >
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-2 sm:py-2.5 flex items-center justify-center gap-2.5 sm:gap-4">
@@ -31,31 +32,28 @@ export function OfferBar() {
 
         <div className="min-w-0 text-left sm:text-center">
           <p className="text-white font-extrabold tracking-tight leading-tight text-[0.8125rem] sm:text-[0.9375rem]">
-            Early Black Friday access
-            <span className="hidden sm:inline text-white/80">
-              {' '}— free 45-minute private infrared sauna with every 60 or 90-minute massage
-            </span>
+            Give the gift of health, recovery &amp; wellbeing
+            <span className="hidden sm:inline text-white/80"> this Christmas</span>
           </p>
 
           <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 sm:justify-center text-xs leading-tight">
-            <span className="rounded-full bg-accent-light px-2 py-[0.09375rem] text-ink font-black">FREE SAUNA</span>
-            <span className="text-white/60 font-medium sm:hidden">· with every 60 or 90-min massage · 9–30 Nov</span>
-            <span className="hidden sm:inline text-white/60 font-medium">
-              · book 9–30 November 2026
+            <span className="rounded-full bg-accent-light px-2 py-[0.09375rem] text-ink font-black">GIFT CARDS</span>
+            <span className="text-white/80 font-medium sm:hidden">· any treatment, including the sauna</span>
+            <span className="hidden sm:inline text-white/80 font-medium">
+              · any amount · any treatment, including the sauna · valid 12 months
             </span>
           </p>
         </div>
 
         <span className="offer-bar-cta">
-          View<span className="hidden sm:inline"> offer</span>{' '}
-          <span aria-hidden="true">&rarr;</span>
+          Buy a Gift Card <span aria-hidden="true">&rarr;</span>
         </span>
       </div>
-    </Link>
+    </a>
   )
 }
 
-/** Heat rising off a surface — the sauna cue, drawn rather than set as an emoji. */
+/** A wrapped present, drawn rather than set as an emoji. */
 function GiftIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"

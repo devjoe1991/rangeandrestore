@@ -156,7 +156,7 @@ export function Header() {
           </a>
           <a href={`tel:${BUSINESS.phoneTel}`}
             className="flex items-center justify-center gap-2 text-white font-semibold text-base min-h-[48px]">
-            <PhoneIcon /> Call now to book
+            <PhoneIcon /> {BUSINESS.phone}
           </a>
         </div>
       </div>

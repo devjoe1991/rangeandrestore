@@ -21,9 +21,6 @@ export const ROUTES = {
   givingBack: '/giving-back',
   home: '/',
   nhsEmergencyServicesDiscount: '/nhs-emergency-services-discount',
-  offers: {
-    blackFridayEarlyAccess: '/offers/black-friday-early-access',
-  },
   press: '/press',
   privacyPolicy: '/privacy-policy',
   socials: '/socials',
@@ -47,6 +44,7 @@ export const ROUTES = {
   blog: {
     index: '/blog',
     achillesTendinitisRecoveryMassage: '/blog/achilles-tendinitis-recovery-massage',
+    christmasGiftMassageSaunaArchway: '/blog/christmas-gift-massage-sauna-archway',
     deskPosturePainMassage: '/blog/desk-posture-pain-massage',
     frozenShoulderMassageArchway: '/blog/frozen-shoulder-massage-archway',
     hipPainMassageArchway: '/blog/hip-pain-massage-archway',
