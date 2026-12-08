@@ -4,6 +4,12 @@
  */
 export const BLOG_POSTS = [
   {
+    title: 'Why a Massage or Private Sauna Session Makes a Thoughtful Christmas Gift',
+    slug: 'christmas-gift-massage-sauna-archway',
+    date: '8 December 2026',
+    excerpt: 'Stuck for a Christmas present? Why a massage or a private infrared sauna session is a gift that gets used, who each suits, what £19 to £110 buys, and how our gift cards work. Archway, Holloway, Highgate, Tufnell Park and Kentish Town.',
+  },
+  {
     title: 'Small Businesses Keep Each Other Going. That Is Why We Joined the Refuse 2 Quit Network',
     slug: 'small-businesses-refuse-2-quit-network-archway',
     date: '19 September 2026',

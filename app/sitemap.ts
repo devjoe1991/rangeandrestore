@@ -79,12 +79,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
-      url: `${BASE_URL}/offers/black-friday-early-access`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
       url: `${BASE_URL}/services/2-hour-pain-relief-massage`,
       lastModified,
       changeFrequency: 'monthly',
@@ -161,6 +155,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/blog/christmas-gift-massage-sauna-archway`,
+      lastModified: new Date('2026-12-08'),
+      changeFrequency: 'monthly',
+      priority: 0.7,
     },
     {
       url: `${BASE_URL}/blog/small-businesses-refuse-2-quit-network-archway`,

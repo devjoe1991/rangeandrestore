@@ -33,6 +33,12 @@
   to = "https://rangeandrestoresportsmassage.janeapp.co.uk/#/list"
   status = 301
 
+# Ended offers: old email and social links land on the gift cards page
+[[redirects]]
+  from = "/offers/black-friday-early-access"
+  to = "/gift-cards"
+  status = 301
+
 # Common misspellings / old URL patterns
 [[redirects]]
   from = "/service"

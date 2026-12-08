@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { buildMetadata, buildBreadcrumbs } from '@/lib/seo'
+import Link from 'next/link'
 import { BOOKING_URLS } from '@/lib/constants'
+import { ROUTES } from '@/lib/routes'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Gift Cards – Sports Massage Gift Cards Archway London',
@@ -55,12 +57,21 @@ export default function GiftCardsPage() {
             href={BOOKING_URLS.giftCards}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Purchase a Gift Card (opens our booking system in a new tab)"
             className="btn btn-primary px-10 py-4 text-xl"
           >
             Purchase a Gift Card
           </a>
           <p className="text-sm text-page-muted opacity-80 mt-4">Opens our online booking system (Jane) in a new tab, where you pay securely. Valid for 12 months.</p>
         </div>
+
+        <p className="text-page-muted mb-8">
+          Not sure how much to put on it?{' '}
+          <Link href={ROUTES.blog.christmasGiftMassageSaunaArchway} className="link-inline">
+            See our Christmas gift ideas by budget
+          </Link>
+          , from a £19 private sauna session to a 90-minute massage.
+        </p>
 
         <div className="bg-page-alt rounded-xl p-6 text-left border border-page">
           <h3 className="text-xl font-bold text-page mb-4">Gift Card Terms</h3>
@@ -84,6 +95,10 @@ export default function GiftCardsPage() {
             <li className="flex items-start gap-2">
               <span className="text-brand-teal font-bold mt-0.5">•</span>
               Cannot be exchanged for cash.
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-brand-teal font-bold mt-0.5">•</span>
+              Lost or stolen gift cards cannot be replaced.
             </li>
           </ul>
         </div>
