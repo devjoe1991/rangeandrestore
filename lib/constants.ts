@@ -45,18 +45,20 @@ export const BUSINESS = {
   founder: 'Carlos Bonvicine',
   founderTitle: 'Founder & Lead Therapist',
   address: '130 Junction Road, Archway, London N19 5LB',
-  phone: '07852 208095',
-  phoneTel: '+447852208095',
+  phone: '020 7164 0499',
+  phoneTel: '+442071640499',
+  whatsapp: '07852 208095',
+  whatsappTel: '+447852208095',
   email: 'carlos@rangeandrestore.co.uk',
 } as const
 
 /**
  * WhatsApp click-to-chat. `wa.me` wants the number in full international form
- * with no "+" or spaces, so it's derived from phoneTel rather than duplicated.
+ * with no "+" or spaces, so it's derived from the dedicated WhatsApp number.
  * The message is pre-filled but deliberately left open at the end — the two
  * blank fields are what the client completes before sending.
  */
-export const WHATSAPP_NUMBER = BUSINESS.phoneTel.replace(/[^0-9]/g, '')
+export const WHATSAPP_NUMBER = BUSINESS.whatsappTel.replace(/[^0-9]/g, '')
 
 export const WHATSAPP_MESSAGE =
   "Hi, I'd like to make a booking at Range and Restore. Do you have availability for:\n\nTreatment: \nPreferred date/time: "
