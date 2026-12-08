@@ -151,8 +151,8 @@ const concerns = [
     title: 'Muscle tightness',
     treatment: 'Sports & Deep Tissue Massage',
     href: ROUTES.services.sportsDeepTissueMassage,
-    image: '/sports-deep-tissue-massage-back-shoulder-treatment-range-and-restore-archway-north-london.jpg',
-    imageAlt: 'Deep tissue massage treatment for muscle tightness at Range and Restore in Archway',
+    image: '/cupping-therapy-back-treatment-room-range-and-restore-archway-north-london.jpg',
+    imageAlt: 'Hands-on treatment for muscle tightness at Range and Restore in Archway',
   },
   {
     title: 'Persistent pain',
