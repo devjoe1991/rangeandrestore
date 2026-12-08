@@ -7,9 +7,8 @@ const PLACE_URL = 'https://maps.app.goo.gl/ahN3tJdZyPXk2KaP9'
 
 /**
  * Slim one-line reviews strip: five gold stars, the Google rating and the
- * review count, linking out to the Google listing. Designed to sit directly
- * beneath the AwardStrip and share its cream surface so the pair reads as one
- * block. Pulls the live rating/total from /api/reviews and falls back to the
+ * review count, linking out to the Google listing. Pulls the live rating/total
+ * from /api/reviews and falls back to the
  * static 5.0 / REVIEW_COUNT when the API is unavailable.
  */
 export function ReviewsStrip() {
@@ -31,7 +30,7 @@ export function ReviewsStrip() {
       href={PLACE_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Rated 5.0 on Google from verified reviews. Read our reviews on Google."
+      aria-label={`Rated ${(rating ?? 5).toFixed(1)} on Google from ${total ?? REVIEW_COUNT} Google reviews. Read our reviews on Google.`}
       className="group block bg-sand-deep hover:bg-sand-warm transition-colors"
     >
       <div className="mx-auto max-w-7xl px-4">
@@ -48,7 +47,7 @@ export function ReviewsStrip() {
           </span>
           <span className="text-brand-green/40 font-bold" aria-hidden="true">·</span>
           <span className="text-xs sm:text-sm font-bold text-brand-green">
-            {total ?? REVIEW_COUNT} verified reviews
+            {total ?? REVIEW_COUNT} Google reviews
           </span>
           <span className="text-[0.7rem] sm:text-xs font-black uppercase tracking-wide text-brand-green/50 transition-colors group-hover:text-brand-green whitespace-nowrap">
             Read them <span aria-hidden="true">&rarr;</span>

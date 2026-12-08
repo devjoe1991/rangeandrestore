@@ -70,7 +70,7 @@ export default function GiftCardsPage() {
           <Link href={ROUTES.blog.christmasGiftMassageSaunaArchway} className="link-inline">
             See our Christmas gift ideas by budget
           </Link>
-          , from a £19 private sauna session to a 90-minute massage.
+          , from a £19 private 60-minute sauna session to a 90-minute massage.
         </p>
 
         <div className="bg-page-alt rounded-xl p-6 text-left border border-page">
